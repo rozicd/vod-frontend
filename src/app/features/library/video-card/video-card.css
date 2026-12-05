@@ -1,0 +1,78 @@
+.card {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-disabled {
+  cursor: default;
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.thumb-label {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  font: 11px ui-monospace, Menlo, monospace;
+  color: var(--muted);
+}
+.thumb-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(27, 27, 26, 0.82);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(246, 245, 243, 0.88);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  font-size: 13px;
+}
+.thumb-overlay.failed {
+  color: var(--danger);
+}
+.bar {
+  height: 4px;
+  background: #d9d5ce;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 4px;
+  width: 40%;
+  background: var(--ink);
+  border-radius: 2px;
+  animation: slide 1.4s ease-in-out infinite;
+}
+@keyframes slide {
+  0% {
+    margin-left: -40%;
+  }
+  100% {
+    margin-left: 100%;
+  }
+}
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}

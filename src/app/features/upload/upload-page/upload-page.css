@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+.upload-page {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.dropzone {
+  cursor: pointer;
+  border: 1.5px dashed #bfbab2;
+  border-radius: 12px;
+  padding: 44px 24px;
+  text-align: center;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.drop-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.field input[type='text'] {
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+}
+.upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.upload-actions .pill {
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 21px;
+}

@@ -1,0 +1,6 @@
+<app-chip-group label="Status" [options]="statusOptions" [selected]="filters.status()" (selectedChange)="filters.status.set($event)" />
+<app-chip-group label="Quality" [options]="filters.qualityOptions()" [selected]="filters.quality()" (selectedChange)="filters.quality.set($event)" />
+@if (filters.tagOptions().length > 1) {
+  <app-chip-group label="Tag" [options]="filters.tagOptions()" [selected]="filters.tag()" (selectedChange)="filters.tag.set($event)" />
+}
+<app-chip-group label="Sort" [options]="sortOptions" [selected]="filters.sort()" (selectedChange)="filters.sort.set($event)" />

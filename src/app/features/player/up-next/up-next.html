@@ -1,0 +1,13 @@
+<span class="filter-label">Up next</span>
+@for (entry of entries(); track entry.upload_id) {
+  <button type="button" class="next-item" (click)="selected.emit(entry)">
+    <div class="next-thumb thumb-placeholder"></div>
+    <div class="card-text">
+      <span class="next-title">{{ entry.title }}</span>
+      <span class="muted small">{{ best(entry) }}</span>
+    </div>
+  </button>
+}
+@if (entries().length === 0) {
+  <span class="muted small">Nothing else is ready yet.</span>
+}

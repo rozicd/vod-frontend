@@ -1,1 +1,109 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global design tokens + primitives shared by every component.
+   Component-specific styles live next to their component. */
+:root {
+  --bg: #f6f5f3;
+  --ink: #1b1b1a;
+  --muted: #77746f;
+  --line: #e3e0db;
+  --surface: #fff;
+  --danger: #b00020;
+  --danger-bg: #fdecea;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.page {
+  padding: 28px 32px 64px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pill {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 19px;
+  border: 1px solid var(--ink);
+  background: none;
+  font-size: 14px;
+}
+
+.pill.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.link {
+  all: unset;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 0.5rem;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.link.back {
+  margin-left: 0;
+}
+
+.filter-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.thumb-placeholder {
+  background: repeating-linear-gradient(135deg, #e6e3de 0 10px, #ece9e4 10px 20px);
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 20px 16px 48px;
+  }
+}

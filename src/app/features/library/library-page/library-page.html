@@ -1,0 +1,29 @@
+<main class="page">
+  <app-filter-bar />
+
+  <div class="heading-row">
+    <h1>{{ filters.heading() }}</h1>
+    <span class="muted small">
+      {{ filters.filteredEntries().length }} {{ filters.filteredEntries().length === 1 ? 'video' : 'videos' }}
+      <button type="button" class="link" (click)="catalog.load()" [disabled]="catalog.loading()">
+        {{ catalog.loading() ? 'Loading…' : 'Refresh' }}
+      </button>
+    </span>
+  </div>
+
+  <div class="grid">
+    @for (entry of filters.filteredEntries(); track entry.upload_id) {
+      <app-video-card [entry]="entry" (selected)="open($event)" />
+    }
+  </div>
+
+  @if (!catalog.loading() && filters.filteredEntries().length === 0 && !catalog.error()) {
+    <div class="empty">
+      {{ catalog.entries().length === 0 ? 'No uploads yet.' : 'No videos match these filters.' }}
+      @if (catalog.entries().length > 0) {
+        <br />
+        <button type="button" class="pill" (click)="filters.clear()">Clear filters</button>
+      }
+    </div>
+  }
+</main>

@@ -1,0 +1,28 @@
+<div class="video-wrap">
+  @if (url()) {
+    <video [src]="url()" controls autoplay></video>
+  } @else {
+    <div class="video-loading">Loading…</div>
+  }
+  @if (renditions().length > 1) {
+    <div class="quality">
+      <button type="button" class="quality-btn" (click)="menuOpen.set(!menuOpen())">{{ resolution() }} ▾</button>
+      @if (menuOpen()) {
+        <div class="quality-menu">
+          <span class="menu-title">Quality</span>
+          @for (rendition of renditions(); track rendition.resolution) {
+            <button
+              type="button"
+              class="menu-item"
+              [class.on]="rendition.resolution === resolution()"
+              (click)="choose(rendition.resolution)"
+            >
+              <span>{{ rendition.resolution }}</span>
+              <span>{{ rendition.resolution === resolution() ? '✓' : '' }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

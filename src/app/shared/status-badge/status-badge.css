@@ -1,0 +1,19 @@
+.status {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+}
+.status-ready,
+.status-completed {
+  background: #e3f7e9;
+  color: #1b7a3d;
+}
+.status-processing {
+  background: #fff4e0;
+  color: #915c00;
+}
+.status-failed {
+  background: var(--danger-bg);
+  color: var(--danger);
+}

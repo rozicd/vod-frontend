@@ -1,0 +1,35 @@
+<div class="bell-wrap">
+  <button type="button" class="bell" aria-label="Notifications" (click)="toggle()">
+    <span class="bell-icon"></span>
+    @if (notifications.unreadCount() > 0) {
+      <span class="badge">{{ notifications.unreadCount() }}</span>
+    }
+  </button>
+
+  @if (open()) {
+    <div class="popover">
+      <div class="popover-head">
+        <span>Notifications</span>
+        <button type="button" class="link" (click)="notifications.markAllRead()">Mark all read</button>
+      </div>
+      <div class="popover-body">
+        <app-error-banner [message]="notifications.error()" />
+        @for (notification of notifications.notifications(); track keyOf(notification)) {
+          <button type="button" class="notif" (click)="select(notification)">
+            <span class="notif-dot" [class.unread]="!notifications.isRead(notification)"></span>
+            <span class="notif-text">
+              <span>
+                {{ catalog.titleFor(notification.upload_id) }} —
+                <app-status-badge [status]="notification.status" />
+              </span>
+              <span class="muted small">{{ notification.message }}</span>
+            </span>
+          </button>
+        }
+        @if (notifications.notifications().length === 0 && !notifications.error()) {
+          <div class="empty-small">{{ notifications.loading() ? 'Loading…' : 'Nothing yet' }}</div>
+        }
+      </div>
+    </div>
+  }
+</div>

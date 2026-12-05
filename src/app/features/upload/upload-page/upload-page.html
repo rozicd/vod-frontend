@@ -1,0 +1,36 @@
+<main class="page upload-page">
+  <a class="link back" routerLink="/">← Library</a>
+  <h1>Upload video</h1>
+
+  <app-error-banner [message]="error()" />
+
+  <label class="dropzone">
+    <span class="drop-title">{{ contentFileName() || 'Choose a video or audio file' }}</span>
+    <span class="muted small">Transcoded into multiple resolutions after upload</span>
+    <input type="file" accept="video/*,audio/*" (change)="onContentFile($event)" hidden />
+  </label>
+
+  <label class="field">
+    Title
+    <input type="text" [value]="title()" (input)="title.set($any($event.target).value)" />
+  </label>
+  <label class="field">
+    Description
+    <input type="text" [value]="description()" (input)="description.set($any($event.target).value)" />
+  </label>
+  <label class="field">
+    Tags (comma-separated)
+    <input type="text" [value]="tagsInput()" (input)="tagsInput.set($any($event.target).value)" />
+  </label>
+  <label class="field">
+    Thumbnail (optional)
+    <input type="file" accept="image/*" (change)="onThumbnailFile($event)" />
+  </label>
+
+  <div class="upload-actions">
+    <button type="button" class="pill primary" (click)="submit()" [disabled]="uploading()">
+      {{ uploading() ? 'Uploading…' : 'Upload' }}
+    </button>
+    <span class="muted small">You'll get a notification when it's ready to play.</span>
+  </div>
+</main>

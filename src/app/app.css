@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.banner {
+  display: block;
+  margin: 12px 32px 0;
+}
+.banner:empty {
+  display: none;
+}

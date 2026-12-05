@@ -1,0 +1,8 @@
+<div class="row">
+  <span class="filter-label">{{ label() }}</span>
+  @for (opt of options(); track opt) {
+    <button type="button" class="chip" [class.on]="selected() === opt" (click)="selectedChange.emit(opt)">
+      {{ opt }}
+    </button>
+  }
+</div>

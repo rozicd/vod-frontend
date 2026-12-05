@@ -1,0 +1,66 @@
+.video-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #2a2927;
+}
+video {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.video-loading {
+  color: #9a968f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 14px;
+}
+.quality {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+}
+.quality-btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(246, 245, 243, 0.5);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--bg);
+  font-size: 13px;
+}
+.quality-menu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  width: 150px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+}
+.menu-title {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 6px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.menu-item {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.menu-item.on {
+  background: #efece8;
+}

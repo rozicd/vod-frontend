@@ -1,0 +1,13 @@
+<header class="topbar">
+  <a class="brand" routerLink="/"><span class="dot"></span>vod</a>
+  <input
+    class="search"
+    type="text"
+    placeholder="Search titles, descriptions, tags"
+    [value]="filters.query()"
+    (input)="onQuery($any($event.target).value)"
+  />
+  <div class="spacer"></div>
+  <a class="pill primary" routerLink="/upload">Upload</a>
+  <app-notification-bell />
+</header>

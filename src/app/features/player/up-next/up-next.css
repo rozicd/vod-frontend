@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 34px;
+}
+.next-item {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+}
+.next-thumb {
+  width: 128px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  flex: none;
+}
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.next-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}

@@ -1,0 +1,28 @@
+<button
+  type="button"
+  class="card"
+  [class.card-disabled]="entry().availability_status !== 'ready'"
+  (click)="selected.emit(entry())"
+>
+  <div class="thumb thumb-placeholder">
+    <span class="thumb-label">thumbnail</span>
+    @switch (entry().availability_status) {
+      @case ('ready') {
+        <span class="thumb-badge">{{ best() }}</span>
+      }
+      @case ('processing') {
+        <div class="thumb-overlay">
+          <span>Transcoding…</span>
+          <div class="bar"><div class="bar-fill"></div></div>
+        </div>
+      }
+      @case ('failed') {
+        <div class="thumb-overlay failed"><span>Transcoding failed</span></div>
+      }
+    }
+  </div>
+  <div class="card-text">
+    <span class="card-title">{{ entry().title }}</span>
+    <span class="muted small">{{ meta() }}</span>
+  </div>
+</button>

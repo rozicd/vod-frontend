@@ -1,0 +1,32 @@
+<main class="page player-page">
+  <div class="player-main">
+    <a class="link back" routerLink="/">← Library</a>
+
+    @let current = entry();
+    <app-video-player
+      [url]="playback.url()"
+      [renditions]="current?.renditions ?? []"
+      [resolution]="playback.resolution()"
+      (qualityChange)="current && changeQuality(current, $event)"
+    />
+
+    @if (current) {
+      <div class="player-title">
+        <h1>{{ current.title }}</h1>
+        <span class="muted">{{ meta() }}</span>
+      </div>
+      @if (current.description) {
+        <p class="desc">{{ current.description }}</p>
+      }
+      @if (current.tags.length > 0) {
+        <div class="tags">
+          @for (tag of current.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <app-up-next [entries]="upNext()" (selected)="open($event)" />
+</main>
